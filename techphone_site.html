@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TechPhone — каталог смартфонов</title>
+<style>
+:root{--bg:#0c0d13;--panel:#171923;--panel2:#202230;--line:#2c2e3d;--text:#f4f3fa;--muted:#a8a8ba;--purple:#9255ff;--purple2:#6b39d5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0%,#211744 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#0c0d13eF;border-bottom:1px solid var(--line);backdrop-filter:blur(14px);padding:15px 5vw;display:flex;align-items:center;gap:30px}
+.logo{font-weight:850;font-size:24px;letter-spacing:-1px;white-space:nowrap}.logo span{color:var(--purple)}
+nav{display:flex;gap:25px;margin:auto;color:#c8c7d7}nav a{color:inherit;text-decoration:none}nav a:hover{color:#b88aff}
+.search{max-width:340px;width:28vw;display:flex;align-items:center;gap:8px;background:#191a24;border:1px solid #303140;border-radius:30px;padding:10px 15px}.search input{background:none;border:0;outline:0;color:white;width:100%;font-size:14px}
+main{max-width:1450px;margin:auto;padding:24px 3vw}
+.hero{border:1px solid #343046;border-radius:22px;overflow:hidden;padding:38px 4vw;min-height:260px;display:flex;align-items:center;background:linear-gradient(100deg,#13141d 0%,#1e1a36 53%,#301d65 100%);position:relative}
+.hero h1{font-size:clamp(30px,4vw,52px);line-height:1.1;margin:0 0 12px}.hero h1 span{color:#b58aff}.hero p{color:#c4c3d3;font-size:18px;max-width:360px}.hero button{margin-top:10px}
+.heroPhones{position:absolute;right:4%;bottom:-50px;display:flex;gap:18px;transform:rotate(-8deg)}
+.phone{width:125px;height:245px;border-radius:25px;border:4px solid #56566a;background:linear-gradient(140deg,#111827,#293c9b 60%,#a86bfa);box-shadow:0 15px 50px #0008;position:relative}
+.phone:before{content:"";position:absolute;inset:10px;border-radius:17px;background:radial-gradient(circle at 70% 25%,#72a2ff,transparent 28%),linear-gradient(150deg,#111a40,#080910 60%,#5630a8)}
+.phone:after{content:"";position:absolute;top:8px;left:50%;width:40px;height:9px;border-radius:8px;background:#080910;transform:translateX(-50%)}
+.phone:nth-child(2){background:linear-gradient(120deg,#17181c,#555);transform:translateY(25px)}.phone:nth-child(2):before{background:radial-gradient(circle at 30% 35%,#c6ffc7,transparent 30%),linear-gradient(140deg,#10251e,#101116)}
+.phone:nth-child(3){background:linear-gradient(120deg,#292837,#777);transform:translateY(-10px)}.phone:nth-child(3):before{background:radial-gradient(circle at 60% 20%,#7c6aff,transparent 32%),linear-gradient(140deg,#1d1b35,#07080c)}
+button{border:0;background:linear-gradient(120deg,#8b48f5,#6330c5);color:white;padding:11px 18px;border-radius:12px;font-weight:650;cursor:pointer}button:hover{filter:brightness(1.15)}button.secondary{background:#272837;border:1px solid #3b3c4e}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:22px;margin-top:24px}.sidebar{background:#171923;border:1px solid var(--line);border-radius:16px;padding:17px;height:max-content}.sideTitle{font-weight:750;margin:0 0 12px}.brandOption{display:flex;align-items:center;gap:10px;margin:12px 0;color:#deddea;cursor:pointer}.brandOption input{accent-color:#9d63ff}.filterBlock{border-top:1px solid var(--line);margin-top:17px;padding-top:15px}.range{width:100%;accent-color:#9d63ff}.chips{display:flex;flex-wrap:wrap;gap:7px}.chip{background:#222433;border:1px solid #3b3d50;border-radius:30px;padding:6px 10px;font-size:12px;cursor:pointer;color:#c9c9d9}.chip.active{background:#4e2b86;border-color:#9255ff;color:white}
+.contentTop{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.contentTop h2{margin:0;font-size:27px}.topTools{display:flex;align-items:center;gap:10px;color:var(--muted)}select{background:#1b1c27;border:1px solid #38394b;color:white;border-radius:12px;padding:10px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(190px,1fr));gap:14px}.card{background:linear-gradient(160deg,#1a1c27,#14151d);border:1px solid #303140;border-radius:17px;padding:14px;transition:.2s;position:relative}.card:hover{transform:translateY(-3px);border-color:#7650b8}.visual{height:185px;display:flex;justify-content:center;align-items:center;background:radial-gradient(ellipse,#292343,transparent 70%);margin-bottom:12px}.visual .phone{width:95px;height:175px;border-radius:22px;transform:none}.visual .phone:before{inset:8px;border-radius:15px}.visual .phone:after{width:30px;height:7px}.heart{position:absolute;right:12px;top:12px;background:none;color:#b9b9cc;font-size:23px;padding:0}.heart.fav{color:#ff5e9a}.brand{font-size:12px;color:#a8a8bc}.name{font-weight:750;font-size:17px;margin:2px 0}.rating{color:#ffc64d;font-size:13px}.price{font-size:18px;font-weight:800;margin:8px 0 12px}.card button{width:100%}.noResults{color:var(--muted);padding:35px;text-align:center;display:none}
+.modal{display:none;position:fixed;inset:0;z-index:20;background:#0009;backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:20px}.modalBox{max-width:700px;width:100%;background:#191b26;border:1px solid #424356;border-radius:20px;padding:24px;max-height:90vh;overflow:auto}.modalBox h2{margin-top:0}.modalHead{display:flex;justify-content:space-between;gap:15px}.close{background:#282a37;padding:7px 12px}.specs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.spec{padding:12px;background:#232534;border-radius:12px}.spec small{color:var(--muted);display:block}.spec b{display:block;margin-top:4px}.footer{color:var(--muted);text-align:center;padding:35px 0}
+@media(max-width:900px){nav{display:none}.layout{grid-template-columns:1fr}.sidebar{display:flex;flex-wrap:wrap;gap:10px}.heroPhones{right:-2%;opacity:.5}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:570px){header{padding:12px 4%;gap:12px}.logo{font-size:20px}.search{width:auto;flex:1}.hero{padding:28px 22px;min-height:260px}.heroPhones{opacity:.22;right:-35%}.layout{margin-top:16px}.cards{grid-template-columns:1fr 1fr;gap:9px}.card{padding:10px}.visual{height:145px}.visual .phone{height:145px;width:78px}.name{font-size:14px}.price{font-size:16px}.contentTop{align-items:flex-start;flex-direction:column}.specs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">Tech<span>Phone</span></div><nav><a href="#">Каталог</a><a href="#catalog">Смартфоны</a><a href="#about">О проекте</a></nav><label class="search">⌕ <input id="search" placeholder="Поиск телефонов..."></label></header>
+<main>
+<section class="hero"><div><h1>Смартфоны<br><span>нового поколения</span></h1><p>Выбирай технологии, которые подходят именно тебе.</p><button onclick="document.getElementById('catalog').scrollIntoView({behavior:'smooth'})">Перейти к каталогу →</button></div><div class="heroPhones"><div class="phone"></div><div class="phone"></div><div class="phone"></div></div></section>
+<div class="layout" id="catalog">
+<aside class="sidebar"><div><p class="sideTitle">Бренд</p><div id="brands"></div></div>
+<div class="filterBlock"><p class="sideTitle">Цена, ₽</p><input type="range" min="10000" max="200000" step="5000" value="200000" id="priceRange" class="range"><div id="priceLabel" class="brand">До 200 000 ₽</div></div>
+<div class="filterBlock"><p class="sideTitle">Память</p><div class="chips" id="memoryChips"></div></div>
+</aside>
+<section><div class="contentTop"><h2>Каталог телефонов</h2><div class="topTools"><span id="count"></span><select id="sort"><option value="popular">По популярности</option><option value="priceAsc">Цена: дешевле</option><option value="priceDesc">Цена: дороже</option></select></div></div>
+<div class="cards" id="cards"></div><div class="noResults" id="noResults">Ничего не найдено — попробуй изменить фильтры.</div>
+</section></div>
+<div class="footer" id="about">TechPhone · Демонстрационный каталог смартфонов</div></main>
+<div class="modal" id="modal" onclick="if(event.target.id==='modal')closeModal()"><div class="modalBox"><div class="modalHead"><div><small class="brand" id="modalBrand"></small><h2 id="modalName"></h2><div class="rating">★ <span id="modalRating"></span></div></div><button class="close" onclick="closeModal()">✕</button></div><p id="modalDesc"></p><div class="specs" id="specs"></div></div></div>
+<script>
+const phones=[
+{name:"iPhone 16",brand:"Apple",price:89990,rating:4.8,mem:"128 ГБ",screen:'6.1″ OLED',cpu:"Apple A18",camera:"48 + 12 МП",battery:"3561 мА·ч",desc:"Компактный флагман с ярким OLED-дисплеем, производительным чипом и универсальной камерой.",color:"violet"},
+{name:"Galaxy S25",brand:"Samsung",price:79990,rating:4.7,mem:"256 ГБ",screen:'6.2″ AMOLED',cpu:"Snapdragon 8 Elite",camera:"50 + 12 + 10 МП",battery:"4000 мА·ч",desc:"Флагман Samsung с плавным дисплеем, мощной платформой и набором камер для разных сценариев.",color:"blue"},
+{name:"Xiaomi 15",brand:"Xiaomi",price:69990,rating:4.8,mem:"256 ГБ",screen:'6.36″ AMOLED',cpu:"Snapdragon 8 Elite",camera:"50 + 50 + 50 МП",battery:"5400 мА·ч",desc:"Сбалансированный смартфон с быстрым экраном, универсальными камерами и емкой батареей.",color:"green"},
+{name:"Pixel 9",brand:"Google",price:64990,rating:4.6,mem:"128 ГБ",screen:'6.3″ OLED',cpu:"Google Tensor G4",camera:"50 + 48 МП",battery:"4700 мА·ч",desc:"Телефон Google с удобными программными функциями и камерой, ориентированной на обработку фото.",color:"mint"},
+{name:"OnePlus 13",brand:"OnePlus",price:82990,rating:4.7,mem:"512 ГБ",screen:'6.82″ AMOLED',cpu:"Snapdragon 8 Elite",camera:"50 + 50 + 50 МП",battery:"6000 мА·ч",desc:"Большой экран, высокая производительность и быстрая зарядка для интенсивного использования.",color:"red"},
+{name:"realme GT 7",brand:"realme",price:45990,rating:4.5,mem:"256 ГБ",screen:'6.78″ AMOLED',cpu:"Dimensity 9400e",camera:"50 + 8 МП",battery:"7000 мА·ч",desc:"Модель с акцентом на производительность, плавный дисплей и большую батарею.",color:"gold"},
+{name:"iPhone 16 Pro",brand:"Apple",price:119990,rating:4.9,mem:"256 ГБ",screen:'6.3″ OLED',cpu:"Apple A18 Pro",camera:"48 + 48 + 12 МП",battery:"3582 мА·ч",desc:"Продвинутый iPhone с Pro-камерами, мощным процессором и премиальными материалами.",color:"violet"},
+{name:"Galaxy A56",brand:"Samsung",price:39990,rating:4.5,mem:"256 ГБ",screen:'6.7″ AMOLED',cpu:"Exynos 1580",camera:"50 + 12 + 5 МП",battery:"5000 мА·ч",desc:"Средний класс с ярким экраном, универсальной камерой и хорошей автономностью.",color:"blue"},
+{name:"Redmi Note 14 Pro",brand:"Xiaomi",price:29990,rating:4.4,mem:"256 ГБ",screen:'6.67″ AMOLED',cpu:"Dimensity 7300 Ultra",camera:"200 + 8 + 2 МП",battery:"5110 мА·ч",desc:"Доступная модель с высоким разрешением основной камеры и насыщенным AMOLED-экраном.",color:"green"}
+];
+const brands=[...new Set(phones.map(p=>p.brand))];let selectedBrand="",selectedMem="",favorites=new Set();
+const brandBox=document.getElementById('brands');
+brands.forEach(b=>brandBox.innerHTML+=`<label class="brandOption"><input type="checkbox" value="${b}"> ${b}</label>`);
+const mems=[...new Set(phones.map(p=>p.mem))];document.getElementById('memoryChips').innerHTML=mems.map(m=>`<span class="chip" data-mem="${m}">${m}</span>`).join('');
+document.querySelectorAll('#brands input').forEach(x=>x.addEventListener('change',()=>{selectedBrand=x.checked?x.value:"";document.querySelectorAll('#brands input').forEach(y=>{if(y!==x)y.checked=false});render()}));
+document.querySelectorAll('.chip').forEach(x=>x.onclick=()=>{selectedMem=selectedMem===x.dataset.mem?"":x.dataset.mem;document.querySelectorAll('.chip').forEach(y=>y.classList.toggle('active',y.dataset.mem===selectedMem));render()});
+document.getElementById('search').addEventListener('input',render);document.getElementById('sort').addEventListener('change',render);
+document.getElementById('priceRange').addEventListener('input',e=>{document.getElementById('priceLabel').textContent='До '+Number(e.target.value).toLocaleString('ru-RU')+' ₽';render()});
+function render(){let query=document.getElementById('search').value.toLowerCase(),max=+document.getElementById('priceRange').value,sort=document.getElementById('sort').value;
+let filtered=phones.filter(p=>(!selectedBrand||p.brand===selectedBrand)&&(!selectedMem||p.mem===selectedMem)&&p.price<=max&&(p.name.toLowerCase().includes(query)||p.brand.toLowerCase().includes(query)));
+if(sort==='priceAsc')filtered.sort((a,b)=>a.price-b.price);if(sort==='priceDesc')filtered.sort((a,b)=>b.price-a.price);
+document.getElementById('count').textContent=`${filtered.length} моделей`;document.getElementById('noResults').style.display=filtered.length?'none':'block';
+document.getElementById('cards').innerHTML=filtered.map(p=>`<article class="card"><button class="heart ${favorites.has(p.name)?'fav':''}" title="В избранное" onclick="toggleFav('${p.name}')">${favorites.has(p.name)?'♥':'♡'}</button><div class="visual"><div class="phone" style="background:linear-gradient(140deg,#333,#${p.color==='violet'?'7549bd':p.color==='blue'?'2745a6':p.color==='green'?'255d47':p.color==='mint'?'417b75':p.color==='red'?'752c40':'9b6b2b'})"></div></div><div class="brand">${p.brand}</div><div class="name">${p.name}</div><div class="rating">★ ${p.rating.toFixed(1)} <span style="color:#999">· отзывы</span></div><div class="price">от ${p.price.toLocaleString('ru-RU')} ₽</div><button onclick="showDetails('${p.name}')">Подробнее →</button></article>`).join('')}
+function toggleFav(name){favorites.has(name)?favorites.delete(name):favorites.add(name);render()}
+function showDetails(name){let p=phones.find(x=>x.name===name);document.getElementById('modalBrand').textContent=p.brand;document.getElementById('modalName').textContent=p.name;document.getElementById('modalRating').textContent=p.rating.toFixed(1);document.getElementById('modalDesc').textContent=p.desc;document.getElementById('specs').innerHTML=[['Экран',p.screen],['Процессор',p.cpu],['Память',p.mem],['Камеры',p.camera],['Аккумулятор',p.battery],['Цена',p.price.toLocaleString('ru-RU')+' ₽']].map(([a,b])=>`<div class="spec"><small>${a}</small><b>${b}</b></div>`).join('');document.getElementById('modal').style.display='flex'}
+function closeModal(){document.getElementById('modal').style.display='none'}
+render();
+</script></body></html>
